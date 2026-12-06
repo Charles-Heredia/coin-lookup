@@ -1,0 +1,12 @@
+name: dealer-prices
+on:
+  schedule: [{cron: '15 14 * * 1-5'}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: dealer-prices, cancel-in-progress: false}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/refresh_dealer_prices.py --push
