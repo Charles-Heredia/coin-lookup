@@ -1,5 +1,6 @@
 /* Branded bullion reference. Data is window.BBDATA; check times are absolute instants, shown in the viewer's local time. */
 
+function bbStale(s) { try { const t = Date.parse(String(s || "").replace(/^~/, "").split("/")[0]); if (!t) return ""; const d = Math.floor((Date.now() - t) / 86400000); return d > 14 ? " (stale: " + d + " days old)" : ""; } catch (e) { return ""; } }
 function bbTime(s) {
   if (s == null || s === "") return s;
   if (typeof window !== "undefined" && typeof window.fmtLocalText === "function") return window.fmtLocalText(s);
@@ -183,7 +184,7 @@ window.bbRender = function (api) {
       q.tier ? a("p", { class: "bbnote", children: "Tier: " + q.tier }) : null,
       q.pay ? a("p", { class: "bbnote", children: "Payment: " + q.pay }) : null,
       q.ship ? a("p", { class: "bbnote", children: "Shipping and tax: " + q.ship }) : null,
-      a("p", { class: "bbnote", children: "Checked: " + bbTime(q.checked) }),
+      a("p", { class: "bbnote", children: "Checked: " + bbTime(q.checked) + bbStale(q.checked) }),
       q.note ? a("p", { class: "bbnote", children: bbTime(q.note) }) : null,
       a("a", { class: "bblink", href: q.url, target: "_blank", rel: "noopener noreferrer", children: "Source · " + q.dealer }),
     ]) });
@@ -268,7 +269,7 @@ window.bbRender = function (api) {
       a("div", { class: "bbbig", children: o.eur || "—" }),
       o.eurRegular ? a("p", { class: "bbnote bbcenter", children: "Regular price on the list: " + o.eurRegular }) : null,
       a("p", { class: "bbnote", children: "No USD ask is matched to this row. EUR is not turned into a dollar premium. Same-time premium: —" }),
-      a("p", { class: "bbnote", children: "Checked: " + bbTime(o.checked) }),
+      a("p", { class: "bbnote", children: "Checked: " + bbTime(o.checked) + bbStale(o.checked) }),
       a("a", { class: "bblink", href: o.url, target: "_blank", rel: "noopener noreferrer", children: "Source · Geiger price list" }),
     ]) });
   }
@@ -302,7 +303,7 @@ window.bbRender = function (api) {
     defaultOpen: !!(focus && focus.id),
     caption: "Geiger, PAMP, Valcambi · dated asks, not sold prices",
     children: [
-      a(He, { children: "Dealer prices are asks observed " + bbTime(data.checked) + " (" + data.lines.reduce((n, l) => n + l.quotes.length, 0) + " quotes). They are not sold prices and may be gone. Card, crypto, and quantity tiers are not substituted for the cash single-unit figure. Shipping and tax are excluded. A blank means that value was not established." }),
+      a(He, { children: "Dealer prices are asks observed " + bbTime(data.checked) + bbStale(data.checked) + " (" + data.lines.reduce((n, l) => n + l.quotes.length, 0) + " quotes). They are not sold prices and may be gone. Card, crypto, and quantity tiers are not substituted for the cash single-unit figure. Shipping and tax are excluded. A blank means that value was not established." }),
       a(He, { children: "Melt uses the labeled fine weight times the app’s live spot (the ticker). A 1 oz .999 bar is already one troy ounce of metal, so purity is not discounted again. “Same-time reference premium” uses only a dealer spot captured with that ask. “Vs today’s app spot” moves when the ticker moves and is not that historical premium. The ticker can be cached." }),
       a(He, { children: "Brand, fractional size, and assay packaging can put an ask far above melt. Nothing here shows a buyback. Paying the ask does not mean that premium comes back on resale. Dealer bids can be much lower." }),
       a(He, { children: "Geiger Original square, cast, Security Line, and the vintage rectangle are different bars. PAMP Lady Fortuna, Rosa, cast, and the USA-logo bar are different products. A Valcambi CombiBar price is for the full sheet, not a detached gram." }),
