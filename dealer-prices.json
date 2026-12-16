@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:44:11-08:00",
+  "updatedAt": "2026-12-16T14:10:38-08:00",
   "spot": {
     "gold": 3633.3,
     "silver": 41.759,
@@ -8,9 +8,9 @@
   },
   "items": {
     "ASE": {
-      "ask": 54.54,
-      "askCheck": 54.54,
-      "askCard": 56.81,
+      "ask": 54.89,
+      "askCheck": 54.89,
+      "askCard": 57.18,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -21,8 +21,8 @@
       "spotAu": 3633.3
     },
     "E10": {
-      "ask": 7.74,
-      "askCheck": 7.74,
+      "ask": 7.78,
+      "askCheck": 7.78,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -34,9 +34,9 @@
       "spotAu": 3633.3
     },
     "AGE": {
-      "ask": 3921.43,
-      "askCheck": 3921.43,
-      "askCard": 4084.82,
+      "ask": 3927.15,
+      "askCheck": 3927.15,
+      "askCard": 4090.78,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -47,9 +47,9 @@
       "spotAu": 3633.3
     },
     "AGEH": {
-      "ask": 2009.73,
-      "askCheck": 2009.73,
-      "askCard": 2093.47,
+      "ask": 2013.9,
+      "askCheck": 2013.9,
+      "askCard": 2097.81,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -60,9 +60,9 @@
       "spotAu": 3633.3
     },
     "AGEQ": {
-      "ask": 1033.48,
-      "askCheck": 1033.48,
-      "askCard": 1076.54,
+      "ask": 1034.41,
+      "askCheck": 1034.41,
+      "askCard": 1077.51,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -73,9 +73,9 @@
       "spotAu": 3633.3
     },
     "AGET": {
-      "ask": 438.83,
-      "askCheck": 438.83,
-      "askCard": 457.11,
+      "ask": 439.46,
+      "askCheck": 439.46,
+      "askCard": 457.77,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -86,8 +86,8 @@
       "spotAu": 3633.3
     },
     "Panda": {
-      "ask": 53.98,
-      "askCheck": 53.98,
+      "ask": 54.31,
+      "askCheck": 54.31,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -99,9 +99,9 @@
       "spotAu": 3633.3
     },
     "Kook": {
-      "ask": 53.5,
-      "askCheck": 53.5,
-      "askCard": 55.73,
+      "ask": 53.93,
+      "askCheck": 53.93,
+      "askCard": 56.18,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -112,9 +112,9 @@
       "spotAu": 3633.3
     },
     "Koala": {
-      "ask": 50.51,
-      "askCheck": 50.51,
-      "askCard": 52.61,
+      "ask": 50.81,
+      "askCheck": 50.81,
+      "askCard": 52.93,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -125,9 +125,9 @@
       "spotAu": 3633.3
     },
     "Roo": {
-      "ask": 48.54,
-      "askCheck": 48.54,
-      "askCard": 50.56,
+      "ask": 48.92,
+      "askCheck": 48.92,
+      "askCard": 50.96,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -151,8 +151,8 @@
       "note": "No 1 oz silver bullion product page at SD Bullion"
     },
     "P125": {
-      "ask": 55.27,
-      "askCheck": 55.27,
+      "ask": 56.02,
+      "askCheck": 56.02,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -164,9 +164,9 @@
       "spotAu": 3633.3
     },
     "Maple": {
-      "ask": 53.57,
-      "askCheck": 53.57,
-      "askCard": 55.8,
+      "ask": 53.93,
+      "askCheck": 53.93,
+      "askCard": 56.18,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -177,9 +177,9 @@
       "spotAu": 3633.3
     },
     "MapleAU": {
-      "ask": 3798.33,
-      "askCheck": 3798.33,
-      "askCard": 3956.59,
+      "ask": 3801.62,
+      "askCheck": 3801.62,
+      "askCard": 3960.02,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -190,9 +190,9 @@
       "spotAu": 3633.3
     },
     "Brit": {
-      "ask": 50.5,
-      "askCheck": 50.5,
-      "askCard": 52.6,
+      "ask": 50.81,
+      "askCheck": 50.81,
+      "askCard": 52.93,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "2026 1 oz BU",
@@ -203,9 +203,9 @@
       "spotAu": 3633.3
     },
     "Brit10": {
-      "ask": 10.25,
-      "askCheck": 10.25,
-      "askCard": 10.68,
+      "ask": 10.27,
+      "askCheck": 10.27,
+      "askCard": 10.7,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "2026 1/10 oz",
@@ -216,9 +216,9 @@
       "spotAu": 3633.3
     },
     "BritAU": {
-      "ask": 3778.33,
-      "askCheck": 3778.33,
-      "askCard": 3935.76,
+      "ask": 3776.48,
+      "askCheck": 3776.48,
+      "askCard": 3933.83,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -229,9 +229,9 @@
       "spotAu": 3633.3
     },
     "Phil": {
-      "ask": 46.58,
-      "askCheck": 46.58,
-      "askCard": 48.52,
+      "ask": 46.89,
+      "askCheck": 46.89,
+      "askCard": 48.84,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "silver, random year",
@@ -242,8 +242,8 @@
       "spotAu": 3633.3
     },
     "Lib": {
-      "ask": 87.43,
-      "askCheck": 87.43,
+      "ask": 87.83,
+      "askCheck": 87.83,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -255,9 +255,9 @@
       "spotAu": 3633.3
     },
     "ATB": {
-      "ask": 232.89,
-      "askCheck": 232.89,
-      "askCard": 242.59,
+      "ask": 234.59,
+      "askCheck": 234.59,
+      "askCard": 244.36,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random park bullion",
@@ -268,8 +268,8 @@
       "spotAu": 3633.3
     },
     "KrugAG": {
-      "ask": 47.01,
-      "askCheck": 47.01,
+      "ask": 47.32,
+      "askCheck": 47.32,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -281,9 +281,9 @@
       "spotAu": 3633.3
     },
     "Kruger": {
-      "ask": 3756.93,
-      "askCheck": 3756.93,
-      "askCard": 3913.47,
+      "ask": 3762.0,
+      "askCheck": 3762.0,
+      "askCard": 3918.75,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -294,9 +294,9 @@
       "spotAu": 3633.3
     },
     "Buffalo": {
-      "ask": 3981.93,
-      "askCheck": 3981.93,
-      "askCard": 4147.84,
+      "ask": 3984.34,
+      "askCheck": 3984.34,
+      "askCard": 4150.35,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "random year",
@@ -307,8 +307,8 @@
       "spotAu": 3633.3
     },
     "Eleph": {
-      "ask": 44.77,
-      "askCheck": 44.77,
+      "ask": 45.52,
+      "askCheck": 45.52,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
@@ -320,9 +320,9 @@
       "spotAu": 3633.3
     },
     "Beasts": {
-      "ask": 107.02,
-      "askCheck": 107.02,
-      "askCard": 111.48,
+      "ask": 107.65,
+      "askCheck": 107.65,
+      "askCard": 112.14,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "2023 Tudor Beast Yale of Beaufort 2 oz",
@@ -333,9 +333,9 @@
       "spotAu": 3633.3
     },
     "Round": {
-      "ask": 49.08,
-      "askCheck": 49.08,
-      "askCard": 51.13,
+      "ask": 49.39,
+      "askCheck": 49.39,
+      "askCard": 51.45,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "design our choice",
@@ -347,9 +347,9 @@
       "spotAu": 3633.3
     },
     "Bar1": {
-      "ask": 49.08,
-      "askCheck": 49.08,
-      "askCard": 51.13,
+      "ask": 49.42,
+      "askCheck": 49.42,
+      "askCard": 51.48,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "design our choice",
@@ -361,9 +361,9 @@
       "spotAu": 3633.3
     },
     "Bar10": {
-      "ask": 439.44,
-      "askCheck": 439.44,
-      "askCard": 457.75,
+      "ask": 443.26,
+      "askCheck": 443.26,
+      "askCard": 461.73,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "design our choice",
@@ -375,9 +375,9 @@
       "spotAu": 3633.3
     },
     "Kilo": {
-      "ask": 1432.12,
-      "askCheck": 1432.12,
-      "askCard": 1491.79,
+      "ask": 1443.23,
+      "askCheck": 1443.23,
+      "askCard": 1503.36,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "design our choice",
@@ -389,9 +389,9 @@
       "spotAu": 3633.3
     },
     "Bar100": {
-      "ask": 4504.36,
-      "askCheck": 4504.36,
-      "askCard": 4692.04,
+      "ask": 4541.95,
+      "askCheck": 4541.95,
+      "askCard": 4731.2,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "design our choice",
@@ -403,9 +403,9 @@
       "spotAu": 3633.3
     },
     "Junk": {
-      "ask": 30.79,
-      "askCheck": 30.79,
-      "askCard": 32.08,
+      "ask": 31.03,
+      "askCheck": 31.03,
+      "askCard": 32.33,
       "dealer": "SD Bullion",
       "date": "2026-12-16",
       "pl": "$10 face 90% mixed, per $1 face",
@@ -413,8 +413,8 @@
       "oos": false,
       "listed": true,
       "lot": 10,
-      "askCheckLot": 307.93,
-      "askCardLot": 320.76,
+      "askCheckLot": 310.34,
+      "askCardLot": 323.27,
       "fixed": true,
       "spotAg": 41.759,
       "spotAu": 3633.3
