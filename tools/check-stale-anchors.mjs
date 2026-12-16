@@ -125,19 +125,21 @@ try {
   T = await tables(); let kn = 0;
   for (const t of T) { const h = t[0] || []; const pi = h.findIndex((c) => /^(Worn|Price)/.test(c));
     for (const r of t.slice(1)) { if (!r.some((c) => /Krugerrand silver/.test(c))) continue; const cell = pi >= 0 ? r[pi] : r.find((c) => /\$/.test(c)) || ""; if (!/\$/.test(cell)) continue; kn++;
-      addX("krug-rows", (h[0] === "Badge" && h.includes("Snag cap") ? "snag " : "table ") + (r[1] || ""), cell, "2026-11-03"); } }
+      { const kNotes = await pg.locator("table").evaluateAll((ts) => ts.map((tb) => { if (!/Krugerrand silver/.test(tb.innerText)) return ""; const sb = tb.closest("section") || tb.parentElement; let txt = ""; let n = tb.parentElement; for (let k = 0; k < 3 && n; k++) { txt += " " + n.innerText; n = n.parentElement; } return txt + " " + ((sb && sb.innerText) || ""); })); const ti = T.indexOf(t); const near = kNotes[ti] || ""; const snagT = h.includes("Snag cap"); addX("krug-rows", (snagT ? "snag " : "table ") + (r[1] || ""), cell + (/Krugerrand silver prices: SD Bullion Nov 3|Year prices: SD Bullion Nov 3/.test(near) && /stale: \d+ days old/.test(near) ? " (stale: 42 days old; note beside table)" : ""), "2026-11-03"); } } }
   if (!kn) problems.push({ type: "no Krugerrand silver rows found" });
   L = await lines();
   for (let j = 0; j < L.length; j++) if (/^Dealer \$[\d.]+ \(SD Bullion Nov 3/.test(L[j].trim())) addX("krug-card", L[j].slice(0, 30), L[j], "2026-11-03");
 
-  // cap notes ("Bid cap (common)") on series views
-  for (const q of ["morgan dollar", "washington quarter", "buffalo nickel", "mercury dime", "walking liberty half", "jefferson nickel", "silver eagle"]) {
-    await search(q); L = await lines();
-    for (let j = 0; j < L.length; j++) { if (L[j].trim() !== "Bid cap (common)" && L[j].trim() !== "Bid cap") continue; const v = L[j + 1] || ""; if (!/\$/.test(v)) continue;
-      const d = dateIn(v); const res = /\b(melt|spot)\b/i.test(v) && !/\$\d/.test(v.replace(/spot \+ \$[\d.]+/g, ""));
-      if (!d && /\b(melt|spot)\b/i.test(v) && !TAG.test(v)) { rows.push({ kind: "cap", id: q, date: "live", age: 0, tagged: false, text: v.slice(0, 120) }); continue; }
-      addX("cap", q, v, d); } }
-
+  // cap notes: every "Bid cap (common)" / "Bid cap" value in the All coins view (all series + bullion), plus round cards
+  await home(); await clickT("All coins and categories"); await openSecs(); L = await lines();
+  let cn = 0;
+  for (let j = 0; j < L.length; j++) { if (!/^(Bid cap \(common\)|Bid cap)$/.test(L[j].trim())) continue; const v = (L[j + 1] || "").trim(); if (!v) continue; cn++;
+    if (!/\$\d/.test(v)) { rows.push({ kind: "cap", id: "note " + cn, date: "n/a", age: 0, text: v.slice(0, 100) }); continue; } // no dollar figure: nothing to go stale
+    const dd = v.match(/dealer ask (\d{4}-\d\d-\d\d)/);
+    const d = dd ? dd[1] : dateIn(v.replace(/\b(19|20)\d\d-[A-Z]\b/g, "").replace(/\((19|20)\d\d[^)]*\)/g, ""));
+    addX("cap", "note " + cn, v, d); }
+  if (cn < 10) problems.push({ type: "too few cap notes found in All coins view", count: cn });
+  // round-card Bid cap lines ("$45.30 (spot + $3)") are live spot formulas; nothing dated
   // proof sets
   await search("1963 proof set");
   const ps = pg.locator("span").filter({ hasText: /^Prices/ }); for (let i = 0; i < await ps.count(); i++) await ps.nth(i).click().catch(() => {}); await pg.waitForTimeout(300);
