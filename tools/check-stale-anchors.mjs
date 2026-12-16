@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Coin Lookup stale-anchor check (v128). Loads the BUILT app in headless Chrome and flags:
+// Coin Lookup stale-anchor check (v128, extended v129: rounds table, round cards, Krugerrand rows, bulk ranges, cap notes, proof sets, BRP, branded bullion). Loads the BUILT app in headless Chrome and flags:
 //  1. any registered price anchor whose source date is more than 14 days old (or missing) and shows no visible stale tag;
 //  2. any slide-with-spot price with no recorded source date/spot;
 //  3. hard-coded reference spots: SP0 may only be declared, never used to price; PC_REF_AG/REF_* must carry a source-date comment.
@@ -67,6 +67,97 @@ try {
   }
   if (d.junk && d.junk.date) { const a = Math.floor((Date.now() - Date.parse(d.junk.date + "T12:00:00-08:00")) / 86400000); rows.push({ kind: "junk ask", id: "Junk", date: d.junk.date, age: a }); }
 } catch (e) { console.error("check could not run:", e.message); await br.close(); if (server) server.close(); process.exit(2); }
+
+// ---- v129 extension: displayed-value checks for rounds table, Krugerrand rows, bulk ranges, cap notes, proof sets, BRP, branded bullion ----
+const TAG = /stale: \d+ days old|source date not recorded|undated note: treat as stale/i;
+const MONS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const ageOf = (iso) => Math.floor((Date.now() - Date.parse(iso + "T12:00:00-08:00")) / 86400000);
+// newest date mentioned in a text (ISO, "Nov 3, 2026", "Nov 12-13, 2026", "Dec 8"); null if none
+function dateIn(t) {
+  const out = [];
+  for (const m of t.matchAll(/(20\d\d)-(\d\d)-(\d\d)/g)) out.push(m[0]);
+  for (const m of t.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:\s*[\u2013-]\s*\d{1,2})?,?\s+(20\d\d)/gi)) out.push(m[3] + "-" + String(MONS[m[1].toLowerCase()]).padStart(2, "0") + "-" + String(+m[2]).padStart(2, "0"));
+  for (const m of t.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d\d)\b/gi)) out.push(m[2] + "-" + String(MONS[m[1].toLowerCase()]).padStart(2, "0") + "-15");
+  return out.length ? out.sort().pop() : null;
+}
+const ext = [];
+const addX = (area, item, text, date, opts = {}) => { const tagged = TAG.test(text); const age = date ? ageOf(date) : null; const row = { kind: area, id: item, date: date || "", age, tagged, text: text.slice(0, 160) }; rows.push(row); ext.push(row);
+  if ((!date || age > STALE) && !tagged && !opts.liveOk) problems.push({ type: "stale or undated anchor without visible stale tag", ...row }); };
+try {
+  const ctx2 = await br.newContext({ viewport: { width: 390, height: 1400 }, serviceWorkers: "block" });
+  const pg = await ctx2.newPage();
+  const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+  const home = async () => { await pg.goto(base + "?t=" + Date.now(), { waitUntil: "networkidle" }); await pg.waitForTimeout(1800); if (errs.length) throw new Error("page error: " + errs[0]); };
+  const openSecs = async () => { for (let k = 0; k < 3; k++) { const hs = pg.locator(".sh.col"); const n = await hs.count(); for (let i = 0; i < n; i++) { const c = await hs.nth(i).locator(".car").innerText().catch(() => ""); if (c.includes("\u25b8")) await hs.nth(i).click().catch(() => {}); } await pg.waitForTimeout(250); } };
+  const clickT = async (s) => { const l = pg.getByText(s, { exact: false }).first(); if (!(await l.count())) return false; await l.click().catch(() => {}); await pg.waitForTimeout(500); return true; };
+  const search = async (q) => { await home(); await pg.locator(".iw input").first().fill(q); await pg.waitForTimeout(1000); await openSecs(); };
+  const lines = async () => (await pg.evaluate(() => document.body.innerText)).split("\n");
+  const tables = async () => pg.locator("table").evaluateAll((ts) => ts.map((t) => [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => c.innerText.trim()))));
+
+  // rounds summary table + round cards + BRP
+  await home(); await clickT("All coins and categories"); await openSecs(); await clickT("1 oz Silver Rounds"); await openSecs(); await clickT("Brand premiums: silver bars"); await openSecs();
+  let T = await tables();
+  const rt = T.find((t) => t[0] && t[0][0] === "Round" && t[0].includes("Dealer"));
+  if (!rt) problems.push({ type: "rounds summary table not found" });
+  else { const di = rt[0].indexOf("Dealer"); let n = 0;
+    for (const r of rt.slice(1)) { const cell = r[di] || ""; if (!/\$/.test(cell)) continue; n++;
+      const d = dateIn(cell) || "2026-11-02"; // round dealer asks are the Nov 2, 2026 SD Bullion snapshot (SDR)
+      addX("rounds-tbl", r[0].replace(/\+$/, "").slice(0, 30), cell, d); }
+    if (!n) problems.push({ type: "rounds summary table has no dealer prices to check" }); }
+  // round cards: Dealer price lines that move with spot
+  let L = await lines();
+  for (let j = 0; j < L.length; j++) if (L[j].trim() === "Dealer price" && /moves with spot/.test(L[j + 1] || "")) addX("round-card", (L[j + 1] || "").slice(0, 30), L[j + 1], dateIn(L[j + 1]));
+  const brpNote = L.find((l) => /Dealer asks \(check\/wire/.test(l));
+  if (!brpNote) problems.push({ type: "BRP note not found" }); else addX("brp", "BRP note", brpNote.slice(-200), dateIn(brpNote));
+  const brpT = T.find((t) => t[0] && t[0][0] === "Brand" && t[0].includes("Now"));
+  if (brpT) rows.push({ kind: "brp", id: "BRP rows (" + (brpT.length - 1) + ")", date: brpNote ? dateIn(brpNote) || "" : "", age: null, basis: "live spot + dated premium; covered by BRP note tag" });
+
+  // branded bullion
+  await home(); await clickT("All coins and categories"); await openSecs(); await clickT("Branded bullion"); await openSecs();
+  L = await lines();
+  const bbh = L.find((l) => /Dealer prices are asks observed/.test(l));
+  if (!bbh) problems.push({ type: "branded bullion header not found" }); else addX("branded", "bb header", bbh.slice(0, 200), dateIn(bbh));
+  const bbq = L.filter((l, j) => /^Checked:/.test(l.trim()));
+  for (const q of bbq.slice(0, 200)) addX("branded", "quote", q, dateIn(q));
+
+  // Krugerrand silver rows (date table + snag list) and year cards
+  await search("silver krugerrand");
+  T = await tables(); let kn = 0;
+  for (const t of T) { const h = t[0] || []; const pi = h.findIndex((c) => /^(Worn|Price)/.test(c));
+    for (const r of t.slice(1)) { if (!r.some((c) => /Krugerrand silver/.test(c))) continue; const cell = pi >= 0 ? r[pi] : r.find((c) => /\$/.test(c)) || ""; if (!/\$/.test(cell)) continue; kn++;
+      addX("krug-rows", (h[0] === "Badge" && h.includes("Snag cap") ? "snag " : "table ") + (r[1] || ""), cell, "2026-11-03"); } }
+  if (!kn) problems.push({ type: "no Krugerrand silver rows found" });
+  L = await lines();
+  for (let j = 0; j < L.length; j++) if (/^Dealer \$[\d.]+ \(SD Bullion Nov 3/.test(L[j].trim())) addX("krug-card", L[j].slice(0, 30), L[j], "2026-11-03");
+
+  // cap notes ("Bid cap (common)") on series views
+  for (const q of ["morgan dollar", "washington quarter", "buffalo nickel", "mercury dime", "walking liberty half", "jefferson nickel", "silver eagle"]) {
+    await search(q); L = await lines();
+    for (let j = 0; j < L.length; j++) { if (L[j].trim() !== "Bid cap (common)" && L[j].trim() !== "Bid cap") continue; const v = L[j + 1] || ""; if (!/\$/.test(v)) continue;
+      const d = dateIn(v); const res = /\b(melt|spot)\b/i.test(v) && !/\$\d/.test(v.replace(/spot \+ \$[\d.]+/g, ""));
+      if (!d && /\b(melt|spot)\b/i.test(v) && !TAG.test(v)) { rows.push({ kind: "cap", id: q, date: "live", age: 0, tagged: false, text: v.slice(0, 120) }); continue; }
+      addX("cap", q, v, d); } }
+
+  // proof sets
+  await search("1963 proof set");
+  const ps = pg.locator("span").filter({ hasText: /^Prices/ }); for (let i = 0; i < await ps.count(); i++) await ps.nth(i).click().catch(() => {}); await pg.waitForTimeout(300);
+  L = await lines(); const psl = L.find((l) => /Proofsets\.com/.test(l));
+  if (!psl) problems.push({ type: "proof set price source note not found" }); else addX("proof-set", "Proofsets.com note", psl, dateIn(psl));
+
+  // bulk ranges
+  await home(); await clickT("Calculators: value, nugget, bulk"); await clickT("Bulk / by weight");
+  const sel = pg.locator("select").filter({ has: pg.locator("option[value=dollar]") }).first();
+  const opts = await sel.locator("option").evaluateAll((os) => os.map((o) => o.value));
+  for (const o of opts) { await sel.selectOption(o); await pg.waitForTimeout(250);
+    const inputs = pg.locator("input"); const n = await inputs.count();
+    for (let i = 0; i < n; i++) { const v = await inputs.nth(i).inputValue().catch(() => null); if (v === "0") { await inputs.nth(i).fill("10"); break; } }
+    await pg.waitForTimeout(250); L = await lines(); const j = L.findIndex((l) => l.trim() === "Valued by"); if (j < 0) continue; const v = L[j + 1] || "";
+    if (/melt|face value/i.test(v) && !/dealer|ask|sold|tile/i.test(v)) { rows.push({ kind: "bulk", id: o, date: "live", age: 0, text: v.slice(0, 100) }); continue; }
+    const d = dateIn(v.replace(/source date not recorded/, "")) || (v.match(/source (\d{4}-\d\d-\d\d)/) || [])[1] || null;
+    addX("bulk", o, v, d); }
+  await ctx2.close();
+} catch (e) { problems.push({ type: "extended checks could not run", error: e.message }); }
+
 await br.close(); if (server) server.close();
 if (flag("json")) console.log(JSON.stringify({ ver, rows, problems }, null, 1));
 else {
