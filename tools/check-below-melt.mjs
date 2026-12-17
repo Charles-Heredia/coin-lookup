@@ -5,7 +5,7 @@
 // Coverage (v127): checks the DISPLAYED values. Tiles: all 11 "Your coins" tiles (price, melt, vs cheapest common date).
 // Date tables: every table rendered by opening each tile, plus searches for gold eagle, gold buffalo, krugerrand gold, gold maple,
 // gold britannia, libertad, maple, britannia, kookaburra, panda, philharmonic, atb/state/american women/bicentennial quarters,
-// eisenhower, seated, war nickel, silver proof, morgan/peace 2021, commemorative, mexico, canadian silver (51 series, ~7,150 price cells).
+// eisenhower, seated, trade dollar (v134), war nickel, silver proof, morgan/peace 2021, commemorative, mexico, canadian silver (51 series, ~7,150 price cells).
 // Rows whose coin label maps to no series are counted as unmapped and listed in the output (0 at v127).
 // NOT opened by the scan (notSeen in --json): private-mint rounds/bars (R:*), platinum/palladium-free novelty and world cards,
 // proof-set card (PS), clad nickel/cent series (no silver), seated/twenty-cent proof cards, and bullion cards E10, Koala, Roo, Lunar,
@@ -113,7 +113,7 @@ try {
   const mapped = new Set(); let dispCells = 0; const unmapped = [];
   const collect = (v, where) => { dispCells += v.cells; v.ids.forEach((x) => mapped.add(x)); unmapped.push(...v.unmapped); for (const p of v.probs) out.problems.push({ type: "displayed cell below melt", view: where, ...p }); };
   for (let i = 0; i < names.length; i++) { await pg.locator(".brow").nth(i).click(); await pg.waitForTimeout(450); collect(await scanView(), "tile " + names[i]); await reset(); }
-  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver"];
+  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "trade dollar", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver"];
   for (const q of QUERIES) { const inp = pg.locator(".findc input").first(); await inp.fill(q); await pg.waitForTimeout(500); collect(await scanView(), "search " + q); await reset(); }
   out.info.displayed = { views: names.length + QUERIES.length, cells: dispCells, seriesSeen: [...mapped].sort() };
   out.info.unmapped = unmapped;
