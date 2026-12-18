@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-18T07:43:51-08:00",
+  "updatedAt": "2026-12-18T07:44:50-08:00",
   "spot": {
-    "gold": 3682.2,
-    "silver": 42.771,
+    "gold": 3650.2,
+    "silver": 42.383,
     "source": "Kitco bid (kitco.com/charts/silver)",
-    "updatedAt": "2026-12-18T02:53:00Z"
+    "updatedAt": "2026-12-18T09:19:00Z"
   },
   "items": {
     "ASE": {
@@ -17,8 +17,8 @@
       "url": "https://sdbullion.com/1-oz-american-silver-eagle-coins-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "E10": {
       "ask": 7.77,
@@ -30,8 +30,8 @@
       "url": "https://sdbullion.com/1-10-oz-walking-liberty-silver-rounds",
       "oos": true,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "AGE": {
       "ask": 3930.7,
@@ -43,8 +43,8 @@
       "url": "https://sdbullion.com/1-oz-american-gold-eagle-coin-random-year-bu",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "AGEH": {
       "ask": 2016.63,
@@ -56,8 +56,8 @@
       "url": "https://sdbullion.com/1-2-oz-american-gold-eagle-coin-bu-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "AGEQ": {
       "ask": 1035.83,
@@ -69,8 +69,8 @@
       "url": "https://sdbullion.com/1-4-oz-american-gold-eagle-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "AGET": {
       "ask": 439.84,
@@ -82,8 +82,8 @@
       "url": "https://sdbullion.com/1-10-oz-gold-american-eagle-coin-random-dates",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Panda": {
       "ask": 54.5,
@@ -95,8 +95,8 @@
       "url": "https://sdbullion.com/30-gram-chinese-silver-panda-coins-random-year",
       "oos": true,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Kook": {
       "ask": 54.22,
@@ -108,8 +108,8 @@
       "url": "https://sdbullion.com/1-oz-perth-mint-silver-kookaburra-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Koala": {
       "ask": 51.22,
@@ -121,8 +121,8 @@
       "url": "https://sdbullion.com/perth-mint-australian-koala-silver-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Roo": {
       "ask": 49.19,
@@ -134,8 +134,8 @@
       "url": "https://sdbullion.com/australian-kangaroo-silver-coin-1-oz-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Lunar": {
       "ask": null,
@@ -160,8 +160,8 @@
       "url": "https://sdbullion.com/2024-1-oz-australian-perth-mints-125th-anniversary-silver-coin",
       "oos": true,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Maple": {
       "ask": 54.19,
@@ -173,8 +173,8 @@
       "url": "https://sdbullion.com/canadian-silver-maple-leaf-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "MapleAU": {
       "ask": 3805.1,
@@ -186,8 +186,8 @@
       "url": "https://sdbullion.com/1-oz-canadian-gold-maple-leaf-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Brit": {
       "ask": 51.21,
@@ -199,8 +199,8 @@
       "url": "https://sdbullion.com/2026-1-oz-silver-britannia-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Brit10": {
       "ask": 10.31,
@@ -212,8 +212,8 @@
       "url": "https://sdbullion.com/2026-1-10-oz-britannia-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "BritAU": {
       "ask": 3785.7,
@@ -225,8 +225,8 @@
       "url": "https://sdbullion.com/1-oz-gold-britannia-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Phil": {
       "ask": 47.27,
@@ -238,8 +238,8 @@
       "url": "https://sdbullion.com/1-oz-austrian-silver-philharmonic-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Lib": {
       "ask": 88.03,
@@ -251,8 +251,8 @@
       "url": "https://sdbullion.com/mexican-libertad-silver-coins-1-oz-random-year",
       "oos": true,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "ATB": {
       "ask": 235.99,
@@ -264,8 +264,8 @@
       "url": "https://sdbullion.com/5-oz-america-the-beautiful-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "KrugAG": {
       "ask": 50.19,
@@ -277,8 +277,8 @@
       "url": "https://sdbullion.com/south-african-silver-krugerrand-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Kruger": {
       "ask": 3765.34,
@@ -290,8 +290,8 @@
       "url": "https://sdbullion.com/1-oz-south-african-gold-krugerrand-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Buffalo": {
       "ask": 3990.34,
@@ -303,8 +303,8 @@
       "url": "https://sdbullion.com/1-oz-american-gold-buffalo-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Eleph": {
       "ask": 45.46,
@@ -316,8 +316,8 @@
       "url": "https://sdbullion.com/2024-1-oz-somalia-elephant-silver-coin",
       "oos": true,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Beasts": {
       "ask": 108.33,
@@ -329,8 +329,8 @@
       "url": "https://sdbullion.com/2023-2-oz-tudor-beast-yale-of-beaufort-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Round": {
       "ask": 49.69,
@@ -343,8 +343,8 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Bar1": {
       "ask": 49.69,
@@ -357,8 +357,8 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Bar10": {
       "ask": 481.87,
@@ -371,8 +371,8 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Kilo": {
       "ask": 1452.76,
@@ -385,8 +385,8 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Bar100": {
       "ask": 4397.0,
@@ -399,8 +399,8 @@
       "oos": true,
       "listed": true,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     },
     "Junk": {
       "ask": 31.24,
@@ -416,8 +416,8 @@
       "askCheckLot": 312.4,
       "askCardLot": 325.42,
       "fixed": true,
-      "spotAg": 42.771,
-      "spotAu": 3682.2
+      "spotAg": 42.383,
+      "spotAu": 3650.2
     }
   },
   "failed": [
