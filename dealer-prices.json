@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-22T07:38:08-08:00",
+  "updatedAt": "2026-12-22T12:24:20-08:00",
   "spot": {
-    "gold": 3595.1,
-    "silver": 41.166,
+    "gold": 3599.7,
+    "silver": 41.296,
     "source": "Kitco bid (kitco.com/charts/silver)",
-    "updatedAt": "2026-12-22T08:42:00Z"
+    "updatedAt": "2026-12-22T16:14:00Z"
   },
   "items": {
     "ASE": {
-      "ask": 48.47,
-      "askCheck": 48.47,
-      "askCard": 50.49,
+      "ask": 48.93,
+      "askCheck": 48.93,
+      "askCard": 50.97,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-american-silver-eagle-coins-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "E10": {
-      "ask": 7.64,
-      "askCheck": 7.64,
+      "ask": 7.68,
+      "askCheck": 7.68,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -30,64 +30,64 @@
       "url": "https://sdbullion.com/1-10-oz-walking-liberty-silver-rounds",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "AGE": {
-      "ask": 3803.22,
-      "askCheck": 3803.22,
-      "askCard": 3961.69,
+      "ask": 3802.84,
+      "askCheck": 3802.84,
+      "askCard": 3961.29,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-american-gold-eagle-coin-random-year-bu",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "AGEH": {
-      "ask": 1981.86,
-      "askCheck": 1981.86,
-      "askCard": 2064.44,
+      "ask": 1981.38,
+      "askCheck": 1981.38,
+      "askCard": 2063.94,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-2-oz-american-gold-eagle-coin-bu-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "AGEQ": {
-      "ask": 1017.96,
-      "askCheck": 1017.96,
-      "askCard": 1060.38,
+      "ask": 1018.14,
+      "askCheck": 1018.14,
+      "askCard": 1060.56,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-4-oz-american-gold-eagle-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "AGET": {
-      "ask": 432.41,
-      "askCheck": 432.41,
-      "askCard": 450.43,
+      "ask": 432.56,
+      "askCheck": 432.56,
+      "askCard": 450.58,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-10-oz-gold-american-eagle-coin-random-dates",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Panda": {
-      "ask": 53.22,
-      "askCheck": 53.22,
+      "ask": 53.38,
+      "askCheck": 53.38,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -95,47 +95,47 @@
       "url": "https://sdbullion.com/30-gram-chinese-silver-panda-coins-random-year",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Kook": {
-      "ask": 52.68,
-      "askCheck": 52.68,
-      "askCard": 54.88,
+      "ask": 52.87,
+      "askCheck": 52.87,
+      "askCard": 55.07,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-perth-mint-silver-kookaburra-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Koala": {
-      "ask": 49.69,
-      "askCheck": 49.69,
-      "askCard": 51.76,
+      "ask": 49.86,
+      "askCheck": 49.86,
+      "askCard": 51.94,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/perth-mint-australian-koala-silver-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Roo": {
-      "ask": 47.67,
-      "askCheck": 47.67,
-      "askCard": 49.66,
+      "ask": 47.92,
+      "askCheck": 47.92,
+      "askCard": 49.92,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/australian-kangaroo-silver-coin-1-oz-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Lunar": {
       "ask": null,
@@ -151,8 +151,8 @@
       "note": "No 1 oz silver bullion product page at SD Bullion"
     },
     "P125": {
-      "ask": 55.27,
-      "askCheck": 55.27,
+      "ask": 54.86,
+      "askCheck": 54.86,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -160,90 +160,90 @@
       "url": "https://sdbullion.com/2024-1-oz-australian-perth-mints-125th-anniversary-silver-coin",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Maple": {
-      "ask": 52.67,
-      "askCheck": 52.67,
-      "askCard": 54.86,
+      "ask": 52.93,
+      "askCheck": 52.93,
+      "askCard": 55.14,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/canadian-silver-maple-leaf-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "MapleAU": {
-      "ask": 3743.1,
-      "askCheck": 3743.1,
-      "askCard": 3899.06,
+      "ask": 3742.84,
+      "askCheck": 3742.84,
+      "askCard": 3898.79,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-canadian-gold-maple-leaf-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Brit": {
-      "ask": 49.69,
-      "askCheck": 49.69,
-      "askCard": 51.76,
+      "ask": 49.88,
+      "askCheck": 49.88,
+      "askCard": 51.96,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "2026 1 oz BU",
       "url": "https://sdbullion.com/2026-1-oz-silver-britannia-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Brit10": {
-      "ask": 10.16,
-      "askCheck": 10.16,
-      "askCard": 10.58,
+      "ask": 10.18,
+      "askCheck": 10.18,
+      "askCard": 10.6,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "2026 1/10 oz",
       "url": "https://sdbullion.com/2026-1-10-oz-britannia-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "BritAU": {
-      "ask": 3724.16,
-      "askCheck": 3724.16,
-      "askCard": 3879.33,
+      "ask": 3721.89,
+      "askCheck": 3721.89,
+      "askCard": 3876.97,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-gold-britannia-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Phil": {
-      "ask": 45.69,
-      "askCheck": 45.69,
-      "askCard": 47.59,
+      "ask": 45.89,
+      "askCheck": 45.89,
+      "askCard": 47.8,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "silver, random year",
       "url": "https://sdbullion.com/1-oz-austrian-silver-philharmonic-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Lib": {
-      "ask": 86.54,
-      "askCheck": 86.54,
+      "ask": 86.89,
+      "askCheck": 86.89,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -251,25 +251,25 @@
       "url": "https://sdbullion.com/mexican-libertad-silver-coins-1-oz-random-year",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "ATB": {
-      "ask": 228.26,
-      "askCheck": 228.26,
-      "askCard": 237.77,
+      "ask": 229.66,
+      "askCheck": 229.66,
+      "askCard": 239.23,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random park bullion",
       "url": "https://sdbullion.com/5-oz-america-the-beautiful-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "KrugAG": {
-      "ask": 46.05,
-      "askCheck": 46.05,
+      "ask": 46.37,
+      "askCheck": 46.37,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -277,38 +277,38 @@
       "url": "https://sdbullion.com/south-african-silver-krugerrand-coin-random-year",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Kruger": {
-      "ask": 3672.96,
-      "askCheck": 3672.96,
-      "askCard": 3826.0,
+      "ask": 3674.62,
+      "askCheck": 3674.62,
+      "askCard": 3827.73,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-south-african-gold-krugerrand-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Buffalo": {
-      "ask": 3928.22,
-      "askCheck": 3928.22,
-      "askCard": 4091.9,
+      "ask": 3928.05,
+      "askCheck": 3928.05,
+      "askCard": 4091.72,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "random year",
       "url": "https://sdbullion.com/1-oz-american-gold-buffalo-coin-random-year",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Eleph": {
-      "ask": 44.58,
-      "askCheck": 44.58,
+      "ask": 44.35,
+      "askCheck": 44.35,
       "askCard": null,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
@@ -316,26 +316,26 @@
       "url": "https://sdbullion.com/2024-1-oz-somalia-elephant-silver-coin",
       "oos": true,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Beasts": {
-      "ask": 105.38,
-      "askCheck": 105.38,
-      "askCard": 109.77,
+      "ask": 105.7,
+      "askCheck": 105.7,
+      "askCard": 110.1,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "2023 Tudor Beast Yale of Beaufort 2 oz",
       "url": "https://sdbullion.com/2023-2-oz-tudor-beast-yale-of-beaufort-silver-coin",
       "oos": false,
       "listed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Round": {
-      "ask": 48.17,
-      "askCheck": 48.17,
-      "askCard": 50.18,
+      "ask": 48.43,
+      "askCheck": 48.43,
+      "askCard": 50.45,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "design our choice",
@@ -343,13 +343,13 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Bar1": {
-      "ask": 48.19,
-      "askCheck": 48.19,
-      "askCard": 50.2,
+      "ask": 48.4,
+      "askCheck": 48.4,
+      "askCard": 50.42,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "design our choice",
@@ -357,13 +357,13 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Bar10": {
-      "ask": 466.67,
-      "askCheck": 466.67,
-      "askCard": 486.11,
+      "ask": 469.31,
+      "askCheck": 469.31,
+      "askCard": 488.86,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "design our choice",
@@ -371,13 +371,13 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Kilo": {
-      "ask": 1403.94,
-      "askCheck": 1403.94,
-      "askCard": 1462.44,
+      "ask": 1412.43,
+      "askCheck": 1412.43,
+      "askCard": 1471.28,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "design our choice",
@@ -385,13 +385,13 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Bar100": {
-      "ask": 4566.95,
-      "askCheck": 4566.95,
-      "askCard": 4757.24,
+      "ask": 4589.7,
+      "askCheck": 4589.7,
+      "askCard": 4780.94,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "design our choice",
@@ -399,13 +399,13 @@
       "oos": false,
       "listed": true,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     },
     "Junk": {
-      "ask": 30.15,
-      "askCheck": 30.15,
-      "askCard": 31.41,
+      "ask": 30.32,
+      "askCheck": 30.32,
+      "askCard": 31.58,
       "dealer": "SD Bullion",
       "date": "2026-12-22",
       "pl": "$10 face 90% mixed, per $1 face",
@@ -413,11 +413,11 @@
       "oos": false,
       "listed": true,
       "lot": 10,
-      "askCheckLot": 301.51,
-      "askCardLot": 314.07,
+      "askCheckLot": 303.19,
+      "askCardLot": 315.82,
       "fixed": true,
-      "spotAg": 41.166,
-      "spotAu": 3595.1
+      "spotAg": 41.296,
+      "spotAu": 3599.7
     }
   },
   "failed": [
