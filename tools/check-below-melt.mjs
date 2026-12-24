@@ -113,7 +113,7 @@ try {
   const mapped = new Set(); let dispCells = 0; const unmapped = [];
   const collect = (v, where) => { dispCells += v.cells; v.ids.forEach((x) => mapped.add(x)); unmapped.push(...v.unmapped); for (const p of v.probs) out.problems.push({ type: "displayed cell below melt", view: where, ...p }); };
   for (let i = 0; i < names.length; i++) { await pg.locator(".brow").nth(i).click(); await pg.waitForTimeout(450); collect(await scanView(), "tile " + names[i]); await reset(); }
-  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "trade dollar", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver", "capped bust", "vivat humanitas"];
+  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "trade dollar", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver", "capped bust", "draped bust", "vivat humanitas"];
   for (const q of QUERIES) { const inp = pg.locator(".findc input").first(); await inp.fill(q); await pg.waitForTimeout(500); collect(await scanView(), "search " + q); await reset(); }
   out.info.displayed = { views: names.length + QUERIES.length, cells: dispCells, seriesSeen: [...mapped].sort() };
   out.info.unmapped = unmapped;
