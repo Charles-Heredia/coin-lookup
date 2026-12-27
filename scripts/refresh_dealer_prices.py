@@ -284,6 +284,41 @@ def apply_divide(parsed: dict, divide: int | None) -> dict:
 
 
 def load_spot(repo: Path) -> dict:
+    # 1. Live Kitco spot first (avoids stamping stale overnight prices.json)
+    try:
+        c_ag, b_ag = get("https://proxy.kitco.com/getPM?symbol=AG&currency=USD&unit=ounce")
+        c_au, b_au = get("https://proxy.kitco.com/getPM?symbol=AU&currency=USD&unit=ounce")
+        if c_ag == 200 and c_au == 200:
+            p_ag = b_ag.strip().split(",")
+            p_au = b_au.strip().split(",")
+            ag = float(p_ag[4])
+            au = float(p_au[4])
+            if 5 < ag < 500 and 500 < au < 20000:
+                return {
+                    "gold": round(au, 2),
+                    "silver": round(ag, 3),
+                    "source": "kitco.com (live)",
+                    "quoteTime": p_ag[3],
+                    "updatedAt": iso_ts(),
+                }
+    except Exception as e:
+        log(f"kitco live spot failed: {e}")
+    # 2. Live gold-api.com fallback
+    try:
+        a = json.loads(get("https://api.gold-api.com/price/XAG")[1])
+        u = json.loads(get("https://api.gold-api.com/price/XAU")[1])
+        ag = float(a["price"])
+        au = float(u["price"])
+        if 5 < ag < 500 and 500 < au < 20000:
+            return {
+                "gold": round(au, 2),
+                "silver": round(ag, 3),
+                "source": "gold-api.com (live fallback)",
+                "updatedAt": a.get("updatedAt") or iso_ts(),
+            }
+    except Exception as e:
+        log(f"gold-api fallback failed: {e}")
+    # 3. Last resort: local prices.json
     p = repo / "prices.json"
     if p.exists():
         try:
@@ -292,19 +327,7 @@ def load_spot(repo: Path) -> dict:
                 return d
         except Exception as e:
             log(f"prices.json unreadable: {e}")
-    # live fallback
-    try:
-        a = json.loads(get("https://api.gold-api.com/price/XAG")[1])
-        u = json.loads(get("https://api.gold-api.com/price/XAU")[1])
-        return {
-            "gold": round(float(u["price"]), 2),
-            "silver": round(float(a["price"]), 3),
-            "source": "gold-api.com (fallback)",
-            "updatedAt": a.get("updatedAt") or iso_ts(),
-        }
-    except Exception as e:
-        log(f"spot fallback failed: {e}")
-        return {}
+    return {}
 
 
 def load_existing(path: Path) -> dict:
