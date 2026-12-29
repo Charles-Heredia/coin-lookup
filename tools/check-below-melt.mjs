@@ -113,8 +113,26 @@ try {
   const mapped = new Set(); let dispCells = 0; const unmapped = [];
   const collect = (v, where) => { dispCells += v.cells; v.ids.forEach((x) => mapped.add(x)); unmapped.push(...v.unmapped); for (const p of v.probs) out.problems.push({ type: "displayed cell below melt", view: where, ...p }); };
   for (let i = 0; i < names.length; i++) { await pg.locator(".brow").nth(i).click(); await pg.waitForTimeout(450); collect(await scanView(), "tile " + names[i]); await reset(); }
-  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "trade dollar", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver", "capped bust", "draped bust", "flowing hair", "three cent", "vivat humanitas"];
+  const QUERIES = ["gold eagle", "gold buffalo", "krugerrand gold", "gold maple", "gold britannia", "libertad", "maple", "britannia", "kookaburra", "panda", "philharmonic", "atb quarter", "state quarter", "american women", "bicentennial", "eisenhower", "seated", "trade dollar", "war nickel", "silver proof", "morgan 2021", "peace 2021", "commemorative", "mexico", "canadian silver", "capped bust", "draped bust", "flowing hair", "three cent", "half cent", "vivat humanitas"];
   for (const q of QUERIES) { const inp = pg.locator(".findc input").first(); await inp.fill(q); await pg.waitForTimeout(500); collect(await scanView(), "search " + q); await reset(); }
+  // Half cents are copper: verify the displayed series is scanned and enforce the common-date floor.
+  {
+    const id = "half-cents/half-cent";
+    const hc = await pg.evaluate((id) => {
+      const C = window.__CL; if (!C.D[id]) return null;
+      const n = (x) => { const v = parseFloat(String(x == null ? "" : x).replace(/[,$]/g, "")); return isFinite(v) ? v : 0; };
+      const c = C.cmnTxt(id);
+      const common = C.D[id].filter((r) => r[7] === "" && n(r[3]) > 0 && !/^business strike.*proof$/i.test(r[1]) && !/proof/i.test(r[1]));
+      common.sort((a, b) => n(a[3]) - n(b[3]));
+      return { base: c ? n(c[0]) : 0, melt: C.meltOf(id, ""), cheapest: common.length ? n(common[0][3]) : 0, cheapestRow: common.length ? common[0][0] : null };
+    }, id);
+    if (hc) {
+      out.info.halfCent = Object.assign({}, hc, { scanned: mapped.has(id) });
+      if (!mapped.has(id)) out.problems.push({ type: "half cent series not scanned", id });
+      if (hc.base < hc.melt - 0.005) out.problems.push({ type: "common price below melt", id, ...hc });
+      if (hc.cheapest && hc.base < hc.cheapest - 0.005) out.problems.push({ type: "common price below cheapest common date", id, ...hc });
+    } else out.problems.push({ type: "half cent series missing", id });
+  }
   out.info.displayed = { views: names.length + QUERIES.length, cells: dispCells, seriesSeen: [...mapped].sort() };
   out.info.unmapped = unmapped;
   const allIds = await pg.evaluate(() => window.__CL.SER.map((s) => s.id));
