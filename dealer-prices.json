@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T07:47:31-08:00",
+  "updatedAt": "2027-01-01T13:18:13-08:00",
   "spot": {
     "gold": 3575.4,
     "silver": 42.15,
     "source": "kitco.com (live)",
     "quoteTime": "2026-12-31 17:00:00",
-    "updatedAt": "2027-01-01T07:47:32-08:00"
+    "updatedAt": "2027-01-01T13:18:29-08:00"
   },
   "items": {
     "ASE": {
@@ -35,9 +35,9 @@
       "spotAu": 3575.4
     },
     "AGE": {
-      "ask": 3728.31,
-      "askCheck": 3728.31,
-      "askCard": 3883.66,
+      "ask": 3727.42,
+      "askCheck": 3727.42,
+      "askCard": 3882.73,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
@@ -48,9 +48,9 @@
       "spotAu": 3575.4
     },
     "AGEH": {
-      "ask": 1973.57,
-      "askCheck": 1973.57,
-      "askCard": 2055.8,
+      "ask": 1973.08,
+      "askCheck": 1973.08,
+      "askCard": 2055.29,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
@@ -74,9 +74,9 @@
       "spotAu": 3575.4
     },
     "AGET": {
-      "ask": 430.6,
-      "askCheck": 430.6,
-      "askCard": 448.54,
+      "ask": 430.49,
+      "askCheck": 430.49,
+      "askCard": 448.43,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
@@ -217,9 +217,9 @@
       "spotAu": 3575.4
     },
     "BritAU": {
-      "ask": 3708.31,
-      "askCheck": 3708.31,
-      "askCard": 3862.82,
+      "ask": 3707.42,
+      "askCheck": 3707.42,
+      "askCard": 3861.9,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
@@ -282,9 +282,9 @@
       "spotAu": 3575.4
     },
     "Kruger": {
-      "ask": 3708.31,
-      "askCheck": 3708.31,
-      "askCard": 3862.82,
+      "ask": 3707.42,
+      "askCheck": 3707.42,
+      "askCard": 3861.9,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
@@ -295,9 +295,9 @@
       "spotAu": 3575.4
     },
     "Buffalo": {
-      "ask": 3912.42,
-      "askCheck": 3912.42,
-      "askCard": 4075.44,
+      "ask": 3913.31,
+      "askCheck": 3913.31,
+      "askCard": 4076.36,
       "dealer": "SD Bullion",
       "date": "2027-01-01",
       "pl": "random year",
